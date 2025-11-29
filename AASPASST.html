@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AASPASS - Attendance System</title>
+    <!-- Use Tailwind CSS for a clean, modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        .active-link {
+            background-color: #e2e8f0;
+            color: #1a202c;
+        }
+        .dark .active-link {
+            background-color: #4a5568;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-300 ease-in-out">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar and Navigation -->
+        <aside class="flex flex-col w-64 bg-white dark:bg-gray-800 shadow-lg dark:shadow-xl rounded-r-2xl transition-all duration-300">
+            <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800 dark:text-white">AASPASS</h1>
+                    <!-- Dark/Bright Mode Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors duration-200">
+                        <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg id="moon-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <nav class="flex-1 p-4 overflow-y-auto">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center p-3 rounded-lg text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white transition-colors duration-200 active-link">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center p-3 rounded-lg text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white transition-colors duration-200">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center p-3 rounded-lg text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white transition-colors duration-200">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l.241 1.48m.241-1.48l-.241-1.48m0 0l-1.342-.241m1.342.241l1.48-.241m0 0l.241-1.48m-.241 1.48l1.342.241m0 0l1.48.241m-1.48-.241-1.342-.241m-1.342-.241-1.48.241m-.241 1.48.241-1.48m-.241 1.48l-1.48.241m0 0-1.342-.241m1.342.241l-1.48-.241m-1.48.241l-.241-1.48"></path></svg>
+                            Share
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center p-3 rounded-lg text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white transition-colors duration-200">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            Contact Us
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="mt-auto p-4 border-t border-gray-200 dark:border-gray-700">
+                <button class="w-full flex items-center justify-center p-3 rounded-lg bg-red-500 text-white font-medium hover:bg-red-600 transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-8 overflow-y-auto">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-2">Attendance overview for the current academic session.</p>
+            </header>
+
+            <!-- Filters Section -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                <!-- Class Selection -->
+                <div class="flex-1">
+                    <label for="class-select" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Class</label>
+                    <select id="class-select" class="block w-full px-4 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-gray-900 dark:text-white">
+                        <option value="all">All Classes</option>
+                    </select>
+                </div>
+                <!-- Date Selection -->
+                <div class="flex-1">
+                    <label for="date-select" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Date</label>
+                    <input type="date" id="date-select" class="block w-full px-4 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-gray-900 dark:text-white">
+                </div>
+            </div>
+
+            <!-- Mark Attendance Button -->
+            <div id="mark-attendance-section" class="mb-8 hidden">
+                <button id="mark-attendance-btn" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-blue-500 text-white font-medium hover:bg-blue-600 transition-colors duration-200">
+                    Mark Attendance
+                </button>
+            </div>
+
+            <!-- Attendance Summary Cards -->
+            <section id="summary-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md dark:shadow-lg flex flex-col justify-between transition-transform transform hover:scale-105">
+                    <h3 class="text-sm text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Total Students</h3>
+                    <div class="mt-4 text-3xl font-bold text-gray-900 dark:text-white">
+                        <span id="total-students">0</span>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md dark:shadow-lg flex flex-col justify-between transition-transform transform hover:scale-105">
+                    <h3 class="text-sm text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Present Today</h3>
+                    <div class="mt-4 text-3xl font-bold text-green-500 dark:text-green-400">
+                        <span id="students-present">0</span>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md dark:shadow-lg flex flex-col justify-between transition-transform transform hover:scale-105">
+                    <h3 class="text-sm text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Absent Today</h3>
+                    <div class="mt-4 text-3xl font-bold text-red-500 dark:text-red-400">
+                        <span id="students-absent">0</span>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md dark:shadow-lg flex flex-col justify-between transition-transform transform hover:scale-105">
+                    <h3 class="text-sm text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Overall Attendance</h3>
+                    <div class="mt-4 text-3xl font-bold text-blue-500 dark:text-blue-400">
+                        <span id="overall-percentage">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Attendance Overview Table Section -->
+            <div id="student-table-section" class="hidden">
+                <section class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md dark:shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Student Attendance</h3>
+                    <div class="overflow-x-auto rounded-lg">
+                        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Roll No.</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Student Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Class</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-table-body" class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                <!-- Student rows will be dynamically inserted here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Attendance Taking Section -->
+            <div id="attendance-taking-section" class="hidden">
+                <section class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md dark:shadow-lg">
+                    <h3 id="attendance-taking-header" class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Mark Attendance for Class</h3>
+                    <div class="overflow-x-auto rounded-lg mb-4">
+                        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Roll No.</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Student Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-taking-body" class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                <!-- Student rows with radio buttons will be dynamically inserted here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <button id="save-attendance-btn" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-green-500 text-white font-medium hover:bg-green-600 transition-colors duration-200">
+                        Save Attendance
+                    </button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const classes = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"];
+        const firstNames = ["Rahul", "Priya", "Amit", "Kavita", "Suresh", "Geeta", "Manish", "Anjali", "Sanjay", "Rekha", "Arjun", "Neha", "Vikas", "Pooja", "Rajesh", "Sunita", "Deepak", "Nisha", "Ravi", "Meena"];
+        const lastNames = ["Sharma", "Singh", "Patel", "Kumar", "Gupta", "Yadav", "Verma", "Rao", "Reddy", "Shah", "Jadhav", "Das", "Mehta", "Malhotra", "Pandey", "Chaudhary", "Sinha", "Jain", "Tiwari", "Khan"];
+
+        function getRandomName() {
+            const randomFirstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+            const randomLastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+            return `${randomFirstName} ${randomLastName}`;
+        }
+
+        // Generate a full dataset for a range of dates
+        const studentsData = {};
+        const today = new Date();
+        for (let i = 0; i < 30; i++) { // Generate data for the last 30 days
+            const date = new Date(today);
+            date.setDate(today.getDate() - i);
+            const dateStr = date.toISOString().split('T')[0];
+            studentsData[dateStr] = [];
+
+            classes.forEach(className => {
+                for (let j = 1; j <= 40; j++) {
+                    studentsData[dateStr].push({
+                        rollNo: j,
+                        name: getRandomName(),
+                        status: Math.random() > 0.85 ? "Absent" : "Present",
+                        class: className
+                    });
+                }
+            });
+        }
+
+        // Get elements
+        const tableBody = document.getElementById('student-table-body');
+        const classSelect = document.getElementById('class-select');
+        const dateSelect = document.getElementById('date-select');
+        const studentTableSection = document.getElementById('student-table-section');
+        const totalStudentsEl = document.getElementById('total-students');
+        const studentsPresentEl = document.getElementById('students-present');
+        const studentsAbsentEl = document.getElementById('students-absent');
+        const overallPercentageEl = document.getElementById('overall-percentage');
+        const markAttendanceSection = document.getElementById('mark-attendance-section');
+        const markAttendanceBtn = document.getElementById('mark-attendance-btn');
+        const attendanceTakingSection = document.getElementById('attendance-taking-section');
+        const attendanceTakingBody = document.getElementById('attendance-taking-body');
+        const attendanceTakingHeader = document.getElementById('attendance-taking-header');
+        const saveAttendanceBtn = document.getElementById('save-attendance-btn');
+
+        // Populate the class dropdown
+        const uniqueClasses = [...new Set(classes)].sort();
+        uniqueClasses.forEach(className => {
+            const option = document.createElement('option');
+            option.value = className;
+            option.textContent = `Class ${className}`;
+            classSelect.appendChild(option);
+        });
+
+        // Set the default date to today's date
+        const todayStr = today.toISOString().split('T')[0];
+        dateSelect.value = todayStr;
+
+        // Function to render student data based on class and date selection
+        function renderStudents(selectedClass, selectedDate) {
+            tableBody.innerHTML = '';
+            
+            if (selectedClass === 'all') {
+                studentTableSection.classList.add('hidden');
+                markAttendanceSection.classList.add('hidden');
+            } else {
+                studentTableSection.classList.remove('hidden');
+                markAttendanceSection.classList.remove('hidden');
+            }
+
+            const dailyData = studentsData[selectedDate] || [];
+            const filteredStudents = selectedClass === 'all'
+                ? dailyData
+                : dailyData.filter(student => student.class === selectedClass);
+
+            filteredStudents.forEach(student => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150';
+                const statusColor = student.status === 'Present' ? 'text-green-500 dark:text-green-400' : 'text-red-500 dark:text-red-400';
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">${student.rollNo}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">${student.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm ${statusColor}">${student.status}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">${student.class}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            // Update summary cards for the filtered data
+            const totalStudents = filteredStudents.length;
+            const studentsPresent = filteredStudents.filter(s => s.status === 'Present').length;
+            const studentsAbsent = totalStudents - studentsPresent;
+            const overallPercentage = totalStudents > 0 ? ((studentsPresent / totalStudents) * 100).toFixed(1) : 0;
+
+            totalStudentsEl.textContent = totalStudents;
+            studentsPresentEl.textContent = studentsPresent;
+            studentsAbsentEl.textContent = studentsAbsent;
+            overallPercentageEl.textContent = `${overallPercentage}%`;
+        }
+
+        // Function to render the attendance taking table
+        function renderAttendanceTakingTable(selectedClass, selectedDate) {
+            attendanceTakingBody.innerHTML = '';
+            const dailyData = studentsData[selectedDate] || [];
+            const students = dailyData.filter(student => student.class === selectedClass);
+
+            attendanceTakingHeader.textContent = `Mark Attendance for Class ${selectedClass}`;
+
+            students.forEach(student => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150';
+                const checkedPresent = student.status === 'Present' ? 'checked' : '';
+                const checkedAbsent = student.status === 'Absent' ? 'checked' : '';
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">${student.rollNo}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">${student.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
+                        <input type="radio" name="attendance-${student.rollNo}" value="Present" data-rollno="${student.rollNo}" ${checkedPresent} class="mr-2"> Present
+                        <input type="radio" name="attendance-${student.rollNo}" value="Absent" data-rollno="${student.rollNo}" ${checkedAbsent} class="ml-4"> Absent
+                    </td>
+                `;
+                attendanceTakingBody.appendChild(row);
+            });
+        }
+
+        // Event listeners
+        classSelect.addEventListener('change', () => {
+            attendanceTakingSection.classList.add('hidden'); // Hide attendance taking view
+            renderStudents(classSelect.value, dateSelect.value);
+        });
+
+        dateSelect.addEventListener('change', () => {
+            attendanceTakingSection.classList.add('hidden'); // Hide attendance taking view
+            renderStudents(classSelect.value, dateSelect.value);
+        });
+
+        markAttendanceBtn.addEventListener('click', () => {
+            studentTableSection.classList.add('hidden');
+            attendanceTakingSection.classList.remove('hidden');
+            renderAttendanceTakingTable(classSelect.value, dateSelect.value);
+        });
+
+        saveAttendanceBtn.addEventListener('click', () => {
+            const selectedClass = classSelect.value;
+            const selectedDate = dateSelect.value;
+            const dailyData = studentsData[selectedDate];
+
+            if (dailyData) {
+                const radios = document.querySelectorAll('input[type="radio"]:checked');
+                radios.forEach(radio => {
+                    const rollNo = parseInt(radio.dataset.rollno);
+                    const status = radio.value;
+                    const student = dailyData.find(s => s.class === selectedClass && s.rollNo === rollNo);
+                    if (student) {
+                        student.status = status;
+                    }
+                });
+            }
+
+            // After saving, hide the attendance taking view and show the overview
+            attendanceTakingSection.classList.add('hidden');
+            studentTableSection.classList.remove('hidden');
+            renderStudents(selectedClass, selectedDate);
+        });
+
+        // Initialize rendering on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStudents(classSelect.value, dateSelect.value);
+        });
+
+        // Dark/Bright Mode Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = document.getElementById('moon-icon');
+        const sunIcon = document.getElementById('sun-icon');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark')) {
+                body.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                moonIcon.classList.remove('hidden');
+                sunIcon.classList.add('hidden');
+            } else {
+                body.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+            }
+        });
+
+        // Check for saved theme preference on page load
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            body.classList.add('dark');
+            moonIcon.classList.add('hidden');
+            sunIcon.classList.remove('hidden');
+        } else {
+            body.classList.remove('dark');
+            moonIcon.classList.remove('hidden');
+            sunIcon.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
